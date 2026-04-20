@@ -351,3 +351,108 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* ─── Spinner ───────────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Select styling ────────────────────────────────────────────────────── */
+
+select.input-field {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+select.input-field option {
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+/* ─── Login Page Responsive ─────────────────────────────────────────────── */
+
+.login-layout {
+  flex-direction: row;
+}
+
+@media (max-width: 960px) {
+  .login-layout {
+    flex-direction: column !important;
+  }
+
+  .login-left-panel {
+    padding: 3rem 2rem !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--card-border) !important;
+  }
+
+  .login-right-panel {
+    width: 100% !important;
+    padding: 2rem 1.5rem !important;
+  }
+
+  .login-feature-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-left-panel {
+    padding: 2rem 1.25rem !important;
+  }
+
+  .login-left-panel h1 {
+    font-size: 2rem !important;
+  }
+
+  .login-left-panel h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .login-feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .login-right-panel {
+    padding: 1.5rem 1rem !important;
+  }
+
+  .login-card {
+    padding: 1.5rem !important;
+  }
+}
+
+/* ─── Task Page Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .task-toolbar {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    align-items: stretch !important;
+  }
+
+  .task-filter-row {
+    flex-wrap: wrap !important;
+  }
+
+  .task-search {
+    width: 100% !important;
+  }
+
+  .task-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .task-modal {
+    width: 95vw !important;
+    padding: 1.5rem !important;
+    margin: 1rem;
+  }
+}

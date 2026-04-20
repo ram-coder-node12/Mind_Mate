@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import PageHeader from '../components/PageHeader';
 import { useAppData } from '../context/AppDataContext';
 import { useAuth } from '../context/AuthContext';
@@ -19,7 +19,7 @@ const DailyCheckIn = () => {
     note: ''
   });
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     try {
       if (isEditing) {
@@ -40,9 +40,9 @@ const DailyCheckIn = () => {
     } catch (error) {
       console.error('Failed to save check-in', error);
     }
-  };
+  }, [isEditing, formData, currentUser]);
 
-  const handleEdit = (checkin) => {
+  const handleEdit = useCallback((checkin) => {
     setFormData({
       date: checkin.date,
       mood: checkin.mood,
@@ -54,9 +54,9 @@ const DailyCheckIn = () => {
     });
     setIsEditing(checkin.id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleDelete = async (id) => {
+  const handleDelete = useCallback(async (id) => {
     if (window.confirm('Delete this check-in?')) {
       try {
         await deleteCheckin(id);
@@ -64,7 +64,7 @@ const DailyCheckIn = () => {
         console.error('Failed to delete check-in', error);
       }
     }
-  };
+  }, []);
 
   const getMoodIcon = (mood) => {
     if (mood >= 4) return <Smile color="var(--success)" />;
@@ -79,7 +79,7 @@ const DailyCheckIn = () => {
         subtitle="Track your daily signals to prevent burnout."
       />
 
-      <div className="checkin-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem', alignItems: 'start' }}>
+      <div className="responsive-grid-sidebar" style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem', alignItems: 'start' }}>
         {/* Left Column - History */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <h3 style={{ marginBottom: '1rem' }}>Check-In History</h3>

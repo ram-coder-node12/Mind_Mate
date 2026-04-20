@@ -23,7 +23,7 @@ const Profile = () => {
     <div className="fade-in">
       <PageHeader title="My Profile" subtitle="Manage your account and view summary stats." />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '350px 1fr', gap: '2rem' }}>
+      <div className="responsive-grid-sidebar" style={{ display: 'grid', gridTemplateColumns: '350px 1fr', gap: '2rem' }}>
         {/* Left - Profile Card */}
         <div className="glass-card" style={{ textAlign: 'center', padding: '3rem' }}>
           <div style={{ 
